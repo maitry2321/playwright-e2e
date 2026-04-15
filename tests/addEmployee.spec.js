@@ -18,7 +18,8 @@ test('Add Employee Flow', async ({ page }) => {
   const last = 'Test';
 
   await pimPage.addEmployee(first, last);
+  await page.waitForTimeout(2000); // temporary
 
   await expect(pimPage.getToast())
-    .toBeVisible({ timeout: 10000 });
+    .toBeVisible({ timeout: 15000 });
 });

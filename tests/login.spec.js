@@ -13,14 +13,15 @@ test.describe('Login Tests', () => {
       await loginPage.login(data.user, data.pass);
 
       if (data.valid) {
+        await page.waitForLoadState('networkidle');
         await expect(page).toHaveURL(/dashboard/);
       } else {
         if (!data.user || !data.pass) {
           await expect(page.locator('.oxd-input-field-error-message'))
             .toBeVisible();
         } else {
-          await expect(loginPage.getError())
-            .toHaveText(/Invalid credentials/);
+            await expect(page.getByText('Invalid credentials'))
+            .toBeVisible({ timeout: 10000 });
         }
       }
     });
